@@ -1,7 +1,7 @@
-**# Introducción**
+# Introducción
 Este proyecto consiste en la creación de una máquina de vending aplicando diferentes tecnologías como: Amazon Web Services, Edge Computing, Raspberry Pi y Visión Artificial. Estos cuatro conceptos han sido utilizados para hacer que la máquina de vending sea manipulable mediante la red por el usuario.
 
-**# Nuevos conceptos**
+# Nuevos conceptos
 ## Amazon Cognito
 Amazon Cognito proporciona autenticación, autorización y administración de usuarios para sus aplicaciones móviles y web. Los usuarios pueden iniciar sesión directamente con un nombre de usuario y una contraseña o a través de un tercero como Facebook, Amazon, Google o Apple.
 ## AWS API Gateway
@@ -17,7 +17,7 @@ AWS IoT proporciona los servicios en la nube que conectan sus dispositivos IoT c
 	
 
 
-**# Implementación**
+# Implementación
 El usuario primeramente se tiene que dar de alta en nuestra página web, donde deberá rellenar ciertos datos como nombre completo, nombre de usuario, email y contraseña. Una vez completados esos datos, y después de que se valide que los datos introducidos no generan ningún tipo de excepción, se enviará al email introducido un correo para confirmar el email gracias a la implementación de Amazon Cognito. Solo se podrá iniciar sesión si el usuario ha confirmado su email.
 Una vez iniciada la sesión, aparecerá una pantalla en la que la página accederá a la cámara del dispositivo para leer el código QR de nuestra máquina de vending. Cabe mencionar que la identificación de las máquinas con códigos QR es porque este proyecto está pensado para tener muchas máquinas disponibles y pensamos que este método de identificación es el más óptimo ya que hoy en día las personas siempre llevamos con nosotros nuestros teléfonos móviles, los cuales son capaces de leer este tipo de códigos. Una vez que la app web lee el código QR, aparece el número de identificación de la máquina. Rápidamente el sistema accede a la AWS Dynamo DB donde se identifica de qué máquina se trata.
 Se hace un HTTP Post a una API Gateway, que va a hacer de intermediario entre la web y la función lambda de AWS, cuya finalidad es por un lado insertar datos en AWS Dynamo DB y por el otro, en el topic compras, manda un JSON con toda la información. La raspberry dispone de un script que se conecta al topic compras y a partir de ahí recurre a la inteligencia artificial para reconocer los productos.
